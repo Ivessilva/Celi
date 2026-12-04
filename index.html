@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Celi: planilhas do básico ao avançado</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Aprenda planilhas do básico ao avançado em lições curtas, com fórmulas que calculam de verdade.">
+<meta name="theme-color" content="#21a366">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Celi">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 /* VOICE: brincalhão e encorajador, como um app de idiomas, mas o assunto é planilha.
    IDEA: a trilha de lições é uma coluna de células; cada lição é uma célula a preencher.
@@ -390,6 +397,8 @@ h1.pt{font-weight:600}.q h2,.end h2{font-weight:600}
 .clist .lock .cn{background:var(--lock);color:var(--muted)}
 .ct small{display:block;color:var(--muted);font-weight:700;font-size:13px}
 .cs{font-weight:900;color:var(--muted);font-size:14px;white-space:nowrap}.clist .cur .cs{color:var(--g)}
+.prefs .row.between{padding:10px 0;border-bottom:2px solid var(--line);flex-wrap:wrap}.prefs .row.between:last-child{border-bottom:0}
+.bnr{display:flex;align-items:center;gap:12px;background:light-dark(#fff1d6,#3a2a10);border:2px solid #ff9600;border-radius:16px;padding:10px 12px;margin-bottom:16px}.bnr svg{width:30px;height:30px;flex:none}.bnr p{margin:0;flex:1}.bnr .x{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -809,7 +818,7 @@ const SKILL_UNITS=SECTIONS.flatMap(s=>s.units.filter(u=>!u.boss));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayN=s=>Math.round(new Date(s+'T12:00:00').getTime()/864e5);
 const weekId=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toDateString()};
-const DEF={goal:30,days:{},miss:{},rushBest:0,sound:true,name:'Você',xp:0,gems:500,hearts:5,heartsAt:Date.now(),streak:0,lastDay:null,freezes:0,done:{},lessons:0,perfect:0,day:{d:null,xp:0,lessons:0,perfect:0,claimed:{},daily:false},week:null,wxp:0,league:0,dbl:0,joined:today(),firstF:false,best:0};
+const DEF={haptic:true,remind:{on:false,time:'19:00'},goal:30,days:{},miss:{},rushBest:0,sound:true,name:'Você',xp:0,gems:500,hearts:5,heartsAt:Date.now(),streak:0,lastDay:null,freezes:0,done:{},lessons:0,perfect:0,day:{d:null,xp:0,lessons:0,perfect:0,claimed:{},daily:false},week:null,wxp:0,league:0,dbl:0,joined:today(),firstF:false,best:0};
 let ST;
 try{ST=Object.assign({},DEF,JSON.parse(localStorage.getItem('planix-v2')||'{}'))}catch(e){ST=Object.assign({},DEF)}
 const save=()=>{try{localStorage.setItem('planix-v2',JSON.stringify(ST))}catch(e){}};
@@ -832,12 +841,39 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800)}
 let AC;function beep(ok){if(ST&&ST.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;
+
  if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.09)}else{o.type='square';o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(160,t+.1)}
  g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
 const shuffle=(a,seed)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor((seed===undefined?Math.random():seeded(seed+i))*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false;const f=$('#mbox button');f&&f.focus()}
 const closeModal=()=>{$('#modal').hidden=true};
 $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')closeModal()});
+
+/* ============ RECURSOS DE APP: vibração, lembrete diário, instalação ============ */
+const CAP=()=>window.Capacitor&&window.Capacitor.Plugins||null;
+function haptic(kind){if(ST&&ST.haptic===false)return;try{const H=CAP()&&CAP().Haptics;if(H){kind=='ok'?H.impact({style:'LIGHT'}):kind=='win'?H.notification({type:'SUCCESS'}):H.notification({type:'ERROR'});return}if(navigator.vibrate)navigator.vibrate(kind=='ok'?25:kind=='win'?[30,60,30,60,80]:[70,50,70])}catch(e){}}
+const REMIND_TXT=['Sua ofensiva está esperando! Bora fazer uma lição?','Cinco minutos de fórmulas hoje?','O Celi preparou uma lição curtinha para você.'];
+async function scheduleReminder(){const LN=CAP()&&CAP().LocalNotifications;if(!LN)return false;try{await LN.cancel({notifications:[{id:1}]})}catch(e){}
+ if(!ST.remind.on)return true;try{const p=await LN.requestPermissions();if(p&&p.display&&p.display!=='granted')return false;const [h,m]=ST.remind.time.split(':').map(Number);
+ await LN.schedule({notifications:[{id:1,title:'Celi',body:REMIND_TXT[Math.floor(Math.random()*REMIND_TXT.length)],schedule:{on:{hour:h,minute:m},allowWhileIdle:true}}]});return true}catch(e){return false}}
+function reminderDue(){if(!ST.remind||!ST.remind.on||ST.lastDay===today())return false;const [h,m]=ST.remind.time.split(':').map(Number),n=new Date();return n.getHours()*60+n.getMinutes()>=h*60+m}
+function webReminder(){if(CAP()&&CAP().LocalNotifications)return;if(!reminderDue()||ST.day.webNotified)return;ST.day.webNotified=true;save();
+ try{if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('Celi',{body:REMIND_TXT[0],icon:'icons/icon-192.png',badge:'icons/favicon-32.png'})).catch(()=>{})}catch(e){}}
+async function toggleReminder(on){ST.remind.on=on;save();let note='';
+ if(on){if(CAP()&&CAP().LocalNotifications){note=(await scheduleReminder())?'Lembrete diário ativado.':'Permita as notificações nas configurações do aparelho.'}
+  else{try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}note='Lembrete ativado. Na versão web ele aparece quando o Celi está aberto; no app das lojas chega mesmo com o app fechado.'}}
+ else{await scheduleReminder();note='Lembrete desligado.'}toast(note);render()}
+let INSTALL=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;if(view()=='mais')render()});
+addEventListener('appinstalled',()=>{INSTALL=null;toast('Celi instalado!')});
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!CAP()}catch(e){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#hapt')){ST.haptic=ST.haptic===false;save();if(ST.haptic)haptic('ok');render();toast(ST.haptic?'Vibração ligada':'Vibração desligada');return}
+ if(e.target.closest('#remtg')){toggleReminder(!ST.remind.on);return}
+ if(e.target.closest('#instbtn')&&INSTALL){INSTALL.prompt();try{await INSTALL.userChoice}catch(x){}INSTALL=null;render();return}
+ if(e.target.closest('#bnrclose')){ST.day.bannerHidden=true;save();render()}});
+document.addEventListener('change',e=>{if(e.target.id=='remtime'){ST.remind.time=e.target.value||'19:00';save();if(ST.remind.on)scheduleReminder();toast('Horário do lembrete: '+ST.remind.time)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){webReminder()}});
 
 /* ============ NAVEGAÇÃO ============ */
 const VIEWS=[['aprender','Aprender','home'],['praticar','Praticar','dumb'],['carreira','Carreira','map'],['desafio','Desafio diário','target'],['ligas','Ligas','shield'],['missoes','Missões','chest'],['loja','Loja','bag'],['perfil','Perfil','user'],['mais','Mais','dots']];
@@ -906,7 +942,7 @@ function rushEnd(){CUR={locked:true};clearInterval(TIMER);L.deadline=null;const 
 /* ============ MAPA DE CARREIRA 3D ============ */
 const ROLES=[['Auxiliar administrativo','Estagiário(a) de escritório'],['Assistente administrativo','Assistente financeiro'],['Analista júnior (comercial ou financeiro)','Assistente de RH com indicadores'],['Analista de estoque e compras','Analista de dados júnior'],['Analista de dados','Analista de planejamento (FP&A)'],['Analista de BI','Analista de performance e controladoria'],['Especialista em BI e automação','Analista de dados sênior']];
 let THREEP=null,CM=null;
-function ensureThree(){if(window.THREE)return Promise.resolve();if(THREEP)return THREEP;THREEP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=res;s.onerror=()=>{THREEP=null;rej()};document.head.appendChild(s)});return THREEP}
+function ensureThree(){if(window.THREE)return Promise.resolve();if(THREEP)return THREEP;THREEP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/three.min.js';s.onload=res;s.onerror=()=>{THREEP=null;rej()};document.head.appendChild(s)});return THREEP}
 function secStatus(i){const ns=NODES.filter(n=>n.si==i),d=ns.filter(n=>ST.done[n.id]).length,lv=level(),all=curIdx()>=NODES.length;return{d,t:ns.length,st:d==ns.length||all||i<lv?'done':i==lv?'cur':'lock'}}
 function careerInfo(i){const s=SECTIONS[i],x=secStatus(i);
  return `<span class="eyebrow" style="--c:${s.color}">Nível ${i+1} · ${x.st=='done'?'concluído':x.st=='cur'?'você está aqui':'bloqueado'}</span><h2>${esc(s.name)}</h2><p class="sub" style="margin:0 0 12px">${esc(s.theme)}</p>
@@ -975,7 +1011,7 @@ function buildMap(box){const T=THREE;if(CM)CM.stop();let R;
 const LEGAL={priv:{t:'Política de privacidade',b:[
 ['Resumo','O Celi não pede cadastro e não coleta dados pessoais. Não tem anúncios, rastreadores nem ferramentas de análise.'],
 ['O que fica no seu aparelho','O nome que você digitar no Perfil, seu XP, ofensiva, gemas, metas e progresso ficam guardados só no armazenamento local do navegador ou do app, no seu aparelho. Nada disso é enviado para nós nem para terceiros.'],
-['Conexões com terceiros','Para mostrar as fontes e o mapa de carreira em 3D, o app baixa arquivos do Google Fonts (Google) e do cdnjs (Cloudflare). Como em qualquer acesso à internet, esses serviços recebem dados técnicos, como o endereço IP e o tipo de navegador, conforme as políticas de privacidade deles.'],
+['Conexões com terceiros','O app não usa serviços de terceiros: fontes, imagens e o mapa 3D vêm dentro do próprio app. A versão web fica hospedada no GitHub Pages, que registra dados técnicos de acesso, como o endereço IP, conforme a política de privacidade do GitHub.'],
 ['Rivais das ligas','Os participantes das ligas são simulados. Você não compete com outras pessoas e ninguém vê seus dados.'],
 ['Apagar seus dados','Em Mais › Progresso › Apagar progresso você remove tudo o que o app guardou. Desinstalar o app ou limpar os dados do navegador tem o mesmo efeito.'],
 ['Crianças','O app não é voltado para crianças menores de 13 anos e não coleta dados de nenhum usuário.'],
@@ -993,7 +1029,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-legal]');i
 const OFF=[0,48,74,48,0];
 let openPop=null;
 const bossSVG=(st,c,cd)=>{const lk=st=='lock',f=lk?'#d4d4d4':c,fd=lk?'#b8b8b8':cd;return `<svg viewBox="0 0 120 110"><ellipse cx="60" cy="104" rx="46" ry="6" fill="rgba(0,0,0,.12)"/><path d="M58 4v26" stroke="${lk?'#aaa':'#3c3c3c'}" stroke-width="3"/><path d="M60 5h26l-7 7 7 7H60z" fill="${st=='done'?'#ffc800':lk?'#c8c8c8':'#fff'}" stroke="${fd}" stroke-width="2"/><rect x="18" y="40" width="84" height="62" rx="6" fill="${f}"/><path d="M18 40h84v12H18z" fill="${fd}"/>${[18,38,58,78].map(x=>`<rect x="${x}" y="28" width="14" height="16" rx="2" fill="${f}"/>`).join('')}<path d="M48 102V80a12 12 0 0 1 24 0v22z" fill="${fd}"/>${st=='done'?'<path d="m44 66 10 10 22-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>':`<rect x="30" y="60" width="10" height="12" rx="2" fill="${fd}"/><rect x="80" y="60" width="10" height="12" rx="2" fill="${fd}"/>`}</svg>`};
-function learnView(){const ci=curIdx();let h='<div class="mstats">'+statsHTML()+'</div><div class="mgoal">'+goalCard(true)+'</div>';const firstCur=NODES[ci];
+function learnView(){const ci=curIdx();let h='<div class="mstats">'+statsHTML()+'</div>'+(reminderDue()&&!ST.day.bannerHidden?`<div class="bnr">${I.fire}<p><b>Ainda dá tempo!</b> Faça uma lição hoje para manter sua ofensiva${ST.streak?' de '+ST.streak+' '+(ST.streak==1?'dia':'dias'):''}.</p><button class="x" id="bnrclose" aria-label="Fechar aviso">${I.close}</button></div>`:'')+'<div class="mgoal">'+goalCard(true)+'</div>';const firstCur=NODES[ci];
  h+=`<div class="unitbar" id="ubar"></div>`;
  SECTIONS.forEach((s,si)=>{const firstNode=NODES.findIndex(n=>n.si==si),locked=firstNode>ci,sDone=NODES.filter(n=>n.si==si).every(n=>ST.done[n.id]);
   h+=`<section class="phase" style="--c:${s.color};--cd:${s.dark}"><div class="ph-top"><div><small>Nível ${si+1}${sDone?' · concluído':''}</small><b>${esc(s.name)}</b><span>${esc(s.theme)}</span></div><div class="ph-n">${si+1}</div></div><div class="chips">${s.skills.map(k=>`<span>${esc(k)}</span>`).join('')}</div><p><strong>Desafio de fase:</strong> ${esc(s.challenge)}</p>${locked?`<button class="btn" data-jump="${si}">Já domino isso? Pular para o Nível ${si+1}</button>`:''}</section>`;
@@ -1082,7 +1118,12 @@ document.addEventListener('change',e=>{if(e.target.id=='pname'){ST.name=e.target
 function moreView(){return `<div class="mstats">${statsHTML()}</div><h1 class="pt">Os 7 níveis</h1><p class="sub">Do controle do terreno ao Endgame da automação. Cada nível termina num Desafio de fase que imita uma tarefa real.</p>
  <div class="list">${SECTIONS.map((s,si)=>`<div class="card" style="border-left:8px solid ${s.color}"><small style="color:var(--muted);font-weight:800">NÍVEL ${si+1} · ${esc(s.theme)}</small><h3>${esc(s.name)}</h3><p><b>Habilidades:</b> ${esc(s.skills.join(', '))}</p><p style="margin-top:6px"><b>Desafio de fase:</b> ${esc(s.challenge)}</p></div>`).join('')}</div>
  <h3 style="font-size:20px;margin:26px 0 8px">Como jogar</h3><div class="card"><p>Cada lição tem 5 exercícios: múltipla escolha, atalhos de teclado de verdade, cliques na planilha, fórmulas digitadas numa miniplanilha que calcula, montar fórmulas com blocos, formatação condicional e tabelas dinâmicas. Errou? Perde um coração e a questão volta no fim. O Desafio de fase fecha cada nível e faz o Celi evoluir.</p></div>
- <h3 style="font-size:20px;margin:26px 0 8px">Preferências</h3><div class="card row between"><div><b>Sons</b><p>Efeitos ao acertar e errar.</p></div><button class="btn ${ST.sound===false?'ghost':''}" id="sndtg">${ST.sound===false?'Desligados':'Ligados'}</button></div>
+ <h3 style="font-size:20px;margin:26px 0 8px">Preferências</h3><div class="card prefs">
+ <div class="row between"><div><b>Sons</b><p>Efeitos ao acertar e errar.</p></div><button class="btn ${ST.sound===false?'ghost':''}" id="sndtg">${ST.sound===false?'Desligados':'Ligados'}</button></div>
+ <div class="row between"><div><b>Vibração</b><p>Toque leve no acerto e duplo no erro.</p></div><button class="btn ${ST.haptic===false?'ghost':''}" id="hapt">${ST.haptic===false?'Desligada':'Ligada'}</button></div>
+ <div class="row between"><div><b>Lembrete diário</b><p>${CAP()&&CAP().LocalNotifications?'Notificação no horário escolhido, mesmo com o app fechado.':'Na versão web, aparece quando o Celi está aberto.'}</p></div><div class="row" style="gap:8px"><input type="time" id="remtime" class="field" style="width:auto;min-height:44px" value="${esc(ST.remind.time)}" aria-label="Horário do lembrete"><button class="btn ${ST.remind.on?'':'ghost'}" id="remtg">${ST.remind.on?'Ativo':'Ativar'}</button></div></div>
+ </div>
+ <h3 style="font-size:20px;margin:26px 0 8px">Instalar o app</h3><div class="card">${isStandalone()?'<p>O Celi já está instalado neste aparelho e funciona sem internet.</p>':INSTALL?'<p>Instale o Celi na tela inicial: abre como app e funciona sem internet.</p><button class="btn" style="margin-top:12px" id="instbtn">Instalar</button>':isIOS()?'<p>No iPhone ou iPad: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>':'<p>No celular ou no computador, use a opção <b>Instalar app</b> do menu do navegador. Depois de instalado, o Celi funciona sem internet.</p>'}</div>
  <h3 style="font-size:20px;margin:26px 0 8px">Aviso legal e privacidade</h3><div class="card"><p>O Celi é um projeto independente, sem vínculo com a Microsoft, o Google ou outros fabricantes de planilhas. Microsoft Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo ensinado.</p><div class="row" style="gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" data-legal="priv">Política de privacidade</button><button class="btn ghost" data-legal="terms">Termos de uso</button></div></div>
  <h3 style="font-size:20px;margin:26px 0 8px">Progresso</h3><div class="card"><p>Seu progresso fica salvo só neste navegador.</p><button class="btn red" style="margin-top:14px" id="reset">Apagar progresso</button></div>`}
 document.addEventListener('click',e=>{if(e.target.id=='reset'){modal(`<h2>Apagar todo o progresso?</h2><p class="sub">XP, ofensiva, gemas e lições concluídas voltam ao início. Não dá para desfazer.</p><div class="acts"><button class="btn red full" id="mreset">Apagar</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);$('#mclose').onclick=closeModal;$('#mreset').onclick=()=>{ST=Object.assign({},DEF,{done:{},day:{d:null,xp:0,lessons:0,perfect:0,claimed:{},daily:false},joined:today(),heartsAt:Date.now()});rollover();save();closeModal();location.hash='aprender';render();toast('Progresso apagado')}}});
@@ -1226,10 +1267,10 @@ const solOf=x=>{let q=false;for(let i=0;i<x.length;i++){const c=x[i];if(c=='"')q
 function check(skip){if(!CUR||CUR.locked||(!CUR.ready&&!skip))return;CUR.locked=true;const ex=CUR.ex,g=skip?{ok:false,why:'Questão pulada.'}:grade();
  if(ex.t=='mc')document.querySelectorAll('[data-o]').forEach(o=>{if(+o.dataset.o===ex.a)o.classList.add('okk');else if(o.classList.contains('sel'))o.classList.add('bad')});
  if(ex.id){ST.miss=ST.miss||{};if(!g.ok)ST.miss[ex.id]=(ST.miss[ex.id]||0)+1;else if(ST.miss[ex.id]&&L.practice){ST.miss[ex.id]--;if(!ST.miss[ex.id])delete ST.miss[ex.id]}save()}
- if(L.kind=='rush'){if(g.ok){L.score++;L.run++;beep(true)}else{L.ans_bad++;L.run=0;L.deadline-=5000;beep(false)}L.queue.shift();if(!L.queue.length)L.queue=shuffle(L.ex);hearts();footer(g.ok?'ok':'bad',g.ok?(L.run>=3?L.run+' seguidas!':'+1'):'−5 segundos',g.ok?'':[g.why?esc(g.why):'',ex.t=='mc'?'Resposta: '+esc(ex.o[ex.a]):ex.t=='keys'?'Atalho: '+esc(ex.k[0]):ex.t=='type'?'Resposta: '+esc(ex.a[0].toUpperCase()):ex.t=='pick'?'Resposta: '+ex.a.join(', '):ex.t=='tiles'?'Resposta: '+esc(ex.k.join('')):''].filter(Boolean).join(' '));setTimeout(()=>{if(L&&L.kind=='rush'&&L.deadline&&CUR&&CUR.locked&&CUR.ex===ex)showEx()},g.ok?450:1300);return}
- if(g.ok){beep(true);L.solved++;L.run++;if(L.run>=3)L.bonus++;L.maxRun=Math.max(L.maxRun,L.run);if(ex.t=='f'&&!ST.firstF)ST.firstF=true;L.queue.shift();hearts();
+ if(L.kind=='rush'){if(g.ok){L.score++;L.run++;beep(true);haptic('ok')}else{L.ans_bad++;L.run=0;L.deadline-=5000;beep(false);haptic('bad')}L.queue.shift();if(!L.queue.length)L.queue=shuffle(L.ex);hearts();footer(g.ok?'ok':'bad',g.ok?(L.run>=3?L.run+' seguidas!':'+1'):'−5 segundos',g.ok?'':[g.why?esc(g.why):'',ex.t=='mc'?'Resposta: '+esc(ex.o[ex.a]):ex.t=='keys'?'Atalho: '+esc(ex.k[0]):ex.t=='type'?'Resposta: '+esc(ex.a[0].toUpperCase()):ex.t=='pick'?'Resposta: '+ex.a.join(', '):ex.t=='tiles'?'Resposta: '+esc(ex.k.join('')):''].filter(Boolean).join(' '));setTimeout(()=>{if(L&&L.kind=='rush'&&L.deadline&&CUR&&CUR.locked&&CUR.ex===ex)showEx()},g.ok?450:1300);return}
+ if(g.ok){beep(true);haptic('ok');L.solved++;L.run++;if(L.run>=3)L.bonus++;L.maxRun=Math.max(L.maxRun,L.run);if(ex.t=='f'&&!ST.firstF)ST.firstF=true;L.queue.shift();hearts();
   footer('ok',L.run>=3?`${L.run} seguidas!`:PRAISE[Math.floor(Math.random()*PRAISE.length)],ex.x?esc(ex.x):'');const k=L.run>=3?'r-combo':'r-ok';react($('#fbm'),k);react($('.say'),k)}
- else{beep(false);L.mistakes++;L.run=0;if(!L.practice){ST.hearts=Math.max(0,ST.hearts-1);if(ST.hearts==4)ST.heartsAt=Date.now();save()}
+ else{beep(false);haptic('bad');L.mistakes++;L.run=0;if(!L.practice){ST.hearts=Math.max(0,ST.hearts-1);if(ST.hearts==4)ST.heartsAt=Date.now();save()}
   L.queue.push(L.queue.shift());hearts();
   const sol=ex.t=='mc'?'Resposta: '+esc(ex.o[ex.a]):ex.t=='tiles'?'Resposta: <code>'+esc(ex.k.join(''))+'</code>':ex.t=='order'?'Ordem certa: '+ex.k.map(esc).join(' → '):ex.t=='type'?'Resposta: '+esc(ex.a[0].toUpperCase()):ex.t=='keys'?'Atalho: <code>'+esc(ex.k[0].replace(/\+/g,' + '))+'</code>':ex.t=='pick'?'Resposta: '+ex.a.join(', '):'';
   const how=(ex.t=='f'||ex.t=='cf')&&ex.x?'Uma solução: <code>'+esc(solOf(ex.x))+'</code>':ex.t=='pivot'&&ex.x?esc(ex.x):'';
@@ -1257,7 +1298,7 @@ function finish(){clearInterval(TIMER);const timeLeft=L.deadline?Math.ceil((L.de
  $('#lbody').innerHTML=`<div class="end"><div style="width:170px;margin:0 auto" id="endm">${mascot('cheer',up?'r-up':'')}</div><h2>${esc(head)}</h2>${up?`<p class="sub" style="margin-top:-14px">${boss?'Fase concluída. ':''}Novo foco: ${esc(LEVELS[lv].d.toLowerCase())}</p>`:''}
   <div class="kpis"><div class="kpi" style="--c:#ffc800"><small>XP total</small><b>${I.bolt}${xp}</b></div><div class="kpi" style="--c:${acc>=90?'#58cc02':'#1cb0f6'}"><small>${acc>=90?'Ótimo':'Precisão'}</small><b>${acc}%</b></div><div class="kpi" style="--c:#ff9600"><small>Combo máx</small><b>${I.fire}${L.maxRun}</b></div><div class="kpi" style="--c:#1cb0f6"><small>Tempo</small><b>${mm}</b></div></div>
   <p class="sub" style="margin-top:22px">${streakUp?`Ofensiva de ${ST.streak} ${ST.streak==1?'dia':'dias'}! `:''}${ST.dbl>Date.now()?'Dobro de XP ativo. ':''}${extra}</p></div>`;
- $('#lfoot').className='lfoot';$('#lfootin').innerHTML=`<span></span><button class="btn" id="fdone">Continuar</button>`;$('#fdone').onclick=()=>exitLesson();$('#fdone').focus();CUR={locked:true};if(up||boss||perfect||L.goalHit)confetti()}
+ $('#lfoot').className='lfoot';$('#lfootin').innerHTML=`<span></span><button class="btn" id="fdone">Continuar</button>`;$('#fdone').onclick=()=>exitLesson();$('#fdone').focus();CUR={locked:true};haptic('win');if(up||boss||perfect||L.goalHit)confetti()}
 function exitLesson(silent){clearInterval(TIMER);$('#lesson').hidden=true;document.body.style.overflow='';L=null;CUR=null;window.__scrolled=0;if(!silent)render()}
 $('#lx').onclick=()=>{if(!L||!L.solved&&!L.mistakes){exitLesson();return}
  modal(`<div style="text-align:center"><div style="width:110px;margin:0 auto">${mascot('sad')}</div><h2>Espera, não vá!</h2><p class="sub">Se sair agora, vai perder o progresso desta lição.</p></div><div class="acts"><button class="btn blue full" id="mstay">Continuar aprendendo</button><button class="btn ghost full" id="mquit" style="color:var(--red)">Sair da lição</button></div>`);
@@ -1268,7 +1309,10 @@ document.addEventListener('keydown',e=>{if($('#lesson').hidden||!$('#modal').hid
  if(CUR&&CUR.ex&&CUR.ex.t=='mc'&&!CUR.locked&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('[data-o]')[+e.key-1];b&&b.click()}
  if(e.key=='Escape')$('#lx').click()});
 
+if(/[?&]debug\b/.test(location.search))window.__planix={SECTIONS,evalAt,runF,cfRun,same,solOf,shiftF,startLesson,NODES};
 render();
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!CAP())navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+webReminder();if(ST.remind&&ST.remind.on)scheduleReminder();
 setInterval(()=>{if($('#lesson').hidden&&$('#modal').hidden&&ST.hearts<5){const h=ST.hearts;rollover();if(ST.hearts!==h)render()}},60000);
 }
 </script>

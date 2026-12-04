@@ -1,0 +1,21 @@
+{
+  "name": "celi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Celi: jogo para aprender planilhas do básico ao avançado",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "android": "npm run build && npx cap sync android && npx cap open android",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}

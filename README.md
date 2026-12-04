@@ -30,6 +30,9 @@ O progresso fica salvo no navegador (`localStorage`). Nenhum dado é enviado par
 
 - `index.html`: o jogo inteiro (HTML, CSS e JavaScript)
 - `celi.webp`: o mascote Celi
+- `manifest.webmanifest`, `sw.js` e `icons/`: fazem do jogo um app instalável que funciona sem internet
+- `vendor/`: fontes e Three.js incluídos no projeto, sem depender de servidores externos
+- `package.json`, `capacitor.config.json` e `scripts/`: geram os apps de Android e iPhone com o Capacitor
 - `privacidade.html` e `termos.html`: política de privacidade e termos de uso, com endereço público para preencher nas lojas de apps
 - `.nojekyll`: faz o GitHub Pages publicar os arquivos como estão
 
@@ -37,12 +40,28 @@ O progresso fica salvo no navegador (`localStorage`). Nenhum dado é enviado par
 
 Em **Settings › Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`. Em alguns minutos o jogo fica disponível em `https://<seu-usuário>.github.io/<repositório>/`.
 
-## Dependências externas
+## Funciona sem internet
 
-- [Three.js r128](https://threejs.org/), carregado do cdnjs, só para o mapa de carreira em 3D
-- Fontes Fredoka, Nunito e JetBrains Mono, do Google Fonts
+Depois da primeira visita, o service worker (`sw.js`) guarda todos os arquivos e o jogo abre mesmo offline. Ao mudar qualquer arquivo, aumente o número de `VERSAO` em `sw.js` para os aparelhos baixarem a versão nova.
 
-Sem internet, o jogo continua funcionando, mas o mapa 3D não carrega e as fontes mudam para as do sistema.
+Fontes (Fredoka, Nunito e JetBrains Mono, licença SIL OFL 1.1) e [Three.js r128](https://threejs.org/) (licença MIT) estão na pasta `vendor/`.
+
+## Gerar os apps para as lojas
+
+Requisitos: Node.js 24 ou mais recente (exigido pelo Capacitor 9); Android Studio para o Android; um Mac com Xcode para o iPhone.
+
+```bash
+npm install
+npm run android   # gera www/, sincroniza e abre o projeto no Android Studio
+npm run ios       # o mesmo para o Xcode (só no Mac)
+```
+
+O identificador do app é `io.github.ivessilva.celi`. Dentro dos apps, o Celi usa dois plugins nativos:
+
+- **Notificações locais:** o lembrete diário chega no horário escolhido mesmo com o app fechado.
+- **Vibração:** toque leve no acerto e duplo no erro.
+
+Na versão web, a vibração funciona no Android, e o lembrete aparece quando o app está aberto.
 
 ## Aviso legal
 

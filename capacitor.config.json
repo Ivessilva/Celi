@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.ivessilva.celi",
+  "appName": "Celi",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#21a366"
+    }
+  }
+}
