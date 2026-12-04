@@ -1,4 +1,4 @@
-# Planix
+# Excel-lência
 
 Jogo para aprender planilhas eletrônicas do básico ao avançado, em lições curtas no estilo trilha de níveis.
 
@@ -45,4 +45,4 @@ Sem internet, o jogo continua funcionando, mas o mapa 3D não carrega e as fonte
 
 ## Aviso legal
 
-O Planix é um projeto independente. Não é afiliado, patrocinado nem endossado pela Microsoft. Microsoft, Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas apenas para indicar o conteúdo do curso.
+O Excel-lência é um projeto independente. Não é afiliado, patrocinado nem endossado pela Microsoft. Microsoft, Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas apenas para indicar o conteúdo do curso.

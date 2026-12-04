@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planix: Excel do básico ao avançado</title>
+<title>Excel-lência: planilhas do básico ao avançado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .app{display:grid;grid-template-columns:256px minmax(0,1fr) 368px;min-height:100vh}
 .side{border-right:2px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:30px;color:var(--g);padding:0 12px 22px;letter-spacing:-.02em}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:25px;white-space:nowrap;color:var(--g);padding:0 12px 22px;letter-spacing:-.02em}
 .nav{display:flex;align-items:center;gap:18px;padding:10px 14px;border-radius:12px;border:2px solid transparent;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:left;min-height:48px}
 .nav:hover{background:var(--soft)}
 .nav.on{background:light-dark(#ddf4ff,#202f36);border-color:#84d8ff;color:var(--blued)}
@@ -396,7 +396,7 @@ h1.pt{font-weight:600}.q h2,.end h2{font-weight:600}
 <body>
 <div class="app">
   <aside class="side" id="side"></aside>
-  <main class="main" id="main"><p>Carregando o Planix…</p></main>
+  <main class="main" id="main"><p>Carregando o Excel-lência…</p></main>
   <aside class="rail" id="rail"></aside>
 </div>
 <nav class="bottom" id="bottom"></nav>
@@ -842,7 +842,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')closeModal()});
 /* ============ NAVEGAÇÃO ============ */
 const VIEWS=[['aprender','Aprender','home'],['praticar','Praticar','dumb'],['carreira','Carreira','map'],['desafio','Desafio diário','target'],['ligas','Ligas','shield'],['missoes','Missões','chest'],['loja','Loja','bag'],['perfil','Perfil','user'],['mais','Mais','dots']];
 function renderNav(){const v=view();const b=x=>`<button class="nav ${v==x[0]?'on':''}" data-go="${x[0]}">${I[x[2]]}<span>${x[1]}</span></button>`;
- $('#side').innerHTML=`<div class="logo">${I.xl.replace('<svg','<svg width="36" height="36"')}<span>planix</span></div>`+VIEWS.map(b).join('');
+ $('#side').innerHTML=`<div class="logo">${I.xl.replace('<svg','<svg width="36" height="36"')}<span>Excel-lência</span></div>`+VIEWS.map(b).join('');
  $('#bottom').innerHTML=VIEWS.filter(x=>['aprender','praticar','carreira','ligas','missoes','perfil'].includes(x[0])).map(b).join('')}
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]==h)?h:'aprender'};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go;closeModal()}});
@@ -1029,7 +1029,7 @@ function nodeClick(idx,el){if(openPop){openPop.remove();openPop=null}const n=NOD
 function dailyEx(){const all=SKILL_UNITS.flatMap(u=>u.pool).filter(x=>x.t=='f');return all[dayN(today())%all.length]}
 function dailyView(){const ex=dailyEx();return `<div class="mstats">${statsHTML()}</div><h1 class="pt">Desafio diário</h1><p class="sub">Uma fórmula nova por dia, escrita numa planilha de verdade. Vale 30 gemas e 20 XP.</p>
  <div class="hero" style="background:${ST.day.daily?'#58a700':'var(--g)'}"><div>${mascot(ST.day.daily?'cheer':'happy')}</div><div><b style="font-size:22px">${ST.day.daily?'Desafio de hoje concluído!':'Desafio de hoje'}</b><p>${esc(ex.q)}</p><button class="btn" id="ddo" ${ST.day.daily?'disabled':''}>${ST.day.daily?'Volte amanhã':'Resolver agora'}</button></div></div>
- <div class="card"><h3>Como funciona</h3><p>Você digita a fórmula na barra fx, a célula mostra o resultado na hora e o Planix confere com o resultado esperado. Use o separador ; como no Excel em português (vírgula também funciona).</p></div>`}
+ <div class="card"><h3>Como funciona</h3><p>Você digita a fórmula na barra fx, a célula mostra o resultado na hora e o Excel-lência confere com o resultado esperado. Use o separador ; como no Excel em português (vírgula também funciona).</p></div>`}
 function startDaily(){const ex=dailyEx();const all=SKILL_UNITS.flatMap(u=>u.pool).filter(x=>x.t=='f'&&x!==ex);startLesson({kind:'daily',ex:[ex,...shuffle(all,dayN(today())).slice(0,2)],title:'Desafio diário'})}
 document.addEventListener('click',e=>{if(e.target.closest('#ddo,#rdaily'))startDaily()});
 function quests(){const d=ST.day;return[
@@ -1064,7 +1064,7 @@ function moreView(){return `<div class="mstats">${statsHTML()}</div><h1 class="p
  <div class="list">${SECTIONS.map((s,si)=>`<div class="card" style="border-left:8px solid ${s.color}"><small style="color:var(--muted);font-weight:800">NÍVEL ${si+1} · ${esc(s.theme)}</small><h3>${esc(s.name)}</h3><p><b>Habilidades:</b> ${esc(s.skills.join(', '))}</p><p style="margin-top:6px"><b>Desafio de fase:</b> ${esc(s.challenge)}</p></div>`).join('')}</div>
  <h3 style="font-size:20px;margin:26px 0 8px">Como jogar</h3><div class="card"><p>Cada lição tem 5 exercícios: múltipla escolha, atalhos de teclado de verdade, cliques na planilha, fórmulas digitadas numa miniplanilha que calcula, montar fórmulas com blocos, formatação condicional e tabelas dinâmicas. Errou? Perde um coração e a questão volta no fim. O Desafio de fase fecha cada nível e faz o Celi evoluir.</p></div>
  <h3 style="font-size:20px;margin:26px 0 8px">Preferências</h3><div class="card row between"><div><b>Sons</b><p>Efeitos ao acertar e errar.</p></div><button class="btn ${ST.sound===false?'ghost':''}" id="sndtg">${ST.sound===false?'Desligados':'Ligados'}</button></div>
- <h3 style="font-size:20px;margin:26px 0 8px">Aviso legal e privacidade</h3><div class="card"><p>O Planix é um projeto independente. Não é afiliado, patrocinado nem endossado pela Microsoft. Microsoft, Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo do curso.</p><p style="margin-top:8px">Esta versão não coleta dados pessoais: nome, XP e progresso ficam guardados apenas neste aparelho. As ligas usam rivais simulados.</p></div>
+ <h3 style="font-size:20px;margin:26px 0 8px">Aviso legal e privacidade</h3><div class="card"><p>O Excel-lência é um projeto independente. Não é afiliado, patrocinado nem endossado pela Microsoft. Microsoft, Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo do curso.</p><p style="margin-top:8px">Esta versão não coleta dados pessoais: nome, XP e progresso ficam guardados apenas neste aparelho. As ligas usam rivais simulados.</p></div>
  <h3 style="font-size:20px;margin:26px 0 8px">Progresso</h3><div class="card"><p>Seu progresso fica salvo só neste navegador.</p><button class="btn red" style="margin-top:14px" id="reset">Apagar progresso</button></div>`}
 document.addEventListener('click',e=>{if(e.target.id=='reset'){modal(`<h2>Apagar todo o progresso?</h2><p class="sub">XP, ofensiva, gemas e lições concluídas voltam ao início. Não dá para desfazer.</p><div class="acts"><button class="btn red full" id="mreset">Apagar</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);$('#mclose').onclick=closeModal;$('#mreset').onclick=()=>{ST=Object.assign({},DEF,{done:{},day:{d:null,xp:0,lessons:0,perfect:0,claimed:{},daily:false},joined:today(),heartsAt:Date.now()});rollover();save();closeModal();location.hash='aprender';render();toast('Progresso apagado')}}});
 
