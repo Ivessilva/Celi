@@ -1,6 +1,6 @@
-# Celulando
+# Celi
 
-Jogo para aprender planilhas eletrônicas do básico ao avançado, com o mascote Celi, em lições curtas no estilo trilha de níveis.
+Jogo para aprender planilhas eletrônicas do básico ao avançado, com o mascote que dá nome ao app, em lições curtas no estilo trilha de níveis.
 
 Abra o `index.html` no navegador e jogue. Não precisa instalar nada nem montar um build.
 
@@ -46,4 +46,4 @@ Sem internet, o jogo continua funcionando, mas o mapa 3D não carrega e as fonte
 
 ## Aviso legal
 
-O Celulando é um projeto independente, sem vínculo com a Microsoft, o Google ou outros fabricantes de planilhas. Microsoft Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo ensinado.
+O Celi é um projeto independente, sem vínculo com a Microsoft, o Google ou outros fabricantes de planilhas. Microsoft Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo ensinado.
