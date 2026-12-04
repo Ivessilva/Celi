@@ -1,6 +1,6 @@
-# Excel-lência
+# Celulando
 
-Jogo para aprender planilhas eletrônicas do básico ao avançado, em lições curtas no estilo trilha de níveis.
+Jogo para aprender planilhas eletrônicas do básico ao avançado, com o mascote Celi, em lições curtas no estilo trilha de níveis.
 
 Abra o `index.html` no navegador e jogue. Não precisa instalar nada nem montar um build.
 
@@ -30,6 +30,7 @@ O progresso fica salvo no navegador (`localStorage`). Nenhum dado é enviado par
 
 - `index.html`: o jogo inteiro (HTML, CSS e JavaScript)
 - `celi.webp`: o mascote Celi
+- `privacidade.html` e `termos.html`: política de privacidade e termos de uso, com endereço público para preencher nas lojas de apps
 - `.nojekyll`: faz o GitHub Pages publicar os arquivos como estão
 
 ## Publicar com GitHub Pages
@@ -45,4 +46,4 @@ Sem internet, o jogo continua funcionando, mas o mapa 3D não carrega e as fonte
 
 ## Aviso legal
 
-O Excel-lência é um projeto independente. Não é afiliado, patrocinado nem endossado pela Microsoft. Microsoft, Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas apenas para indicar o conteúdo do curso.
+O Celulando é um projeto independente, sem vínculo com a Microsoft, o Google ou outros fabricantes de planilhas. Microsoft Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo ensinado.

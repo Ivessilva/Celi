@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel-lência: planilhas do básico ao avançado</title>
+<title>Celulando: planilhas do básico ao avançado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -396,7 +396,7 @@ h1.pt{font-weight:600}.q h2,.end h2{font-weight:600}
 <body>
 <div class="app">
   <aside class="side" id="side"></aside>
-  <main class="main" id="main"><p>Carregando o Excel-lência…</p></main>
+  <main class="main" id="main"><p>Carregando o Celulando…</p></main>
   <aside class="rail" id="rail"></aside>
 </div>
 <nav class="bottom" id="bottom"></nav>
@@ -447,9 +447,9 @@ const mascot=(mood='',cls='')=>`<div class="celi lv${level()+1} ${mood=='happy'?
 function react(el,kind){if(!el)return;const c=el.classList.contains('celi')?el:el.querySelector('.celi');if(!c)return;['r-ok','r-bad','r-combo','r-up','arrive'].forEach(k=>c.classList.remove(k));void c.offsetWidth;c.classList.add(kind);c.dataset.rk=kind;c.dataset.rt=String(performance.now()+Math.random());if(c.classList.contains('is3d'))setTimeout(()=>c.classList.remove(kind),1400);c.addEventListener('animationend',function f(e){if(e.target===c){c.classList.remove(kind);c.removeEventListener('animationend',f)}})}
 function moodNow(){if(ST.hearts<=1)return 'tired';if(ST.lastDay===today())return 'cheer';if(!ST.streak&&ST.lastDay)return 'tired';return ''}
 function sayNow(ci){const lv=level();if(ST.hearts<=1)return 'Estou sem energia… pratique para recuperar corações.';if(!ST.streak&&ST.lastDay)return 'Senti sua falta! Vamos reacender a ofensiva?';
- if(ci>=NODES.length)return 'Você zerou o curso! Mestre do Excel.';if(ST.lastDay===today())return ST.streak>1?`Ofensiva de ${ST.streak} dias! Mais uma?`:'Mandou bem hoje! Mais uma?';
+ if(ci>=NODES.length)return 'Você zerou o curso! Mestre das planilhas.';if(ST.lastDay===today())return ST.streak>1?`Ofensiva de ${ST.streak} dias! Mais uma?`:'Mandou bem hoje! Mais uma?';
  if(!ST.lessons)return 'Oi! Eu sou o Celi. Vamos dominar o terreno?';if(NODES[ci].k=='boss')return 'Desafio de fase! Respire fundo, estou com você.';return ['Ctrl + setas: bora!','Hora de fazer as contas!','Estratégia e travas hoje.','Vamos rastrear dados!','Hora de resumir tudo!','Bora montar um painel!','Rumo à automação total!'][lv]}
-/* ============ MOTOR DE FÓRMULAS (sintaxe do Excel em português) ============ */
+/* ============ MOTOR DE FÓRMULAS (sintaxe das planilhas em português) ============ */
 const er=e=>({err:e});
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
 const ALIAS={FILTER:'FILTRO',FILTRAR:'FILTRO',UNIQUE:'UNICO',SORT:'CLASSIFICAR',SUM:'SOMA',AVERAGE:'MEDIA',MAX:'MAXIMO',MIN:'MINIMO',COUNT:'CONT.NUM',COUNTA:'CONT.VALORES',COUNTIF:'CONT.SE',COUNTIFS:'CONT.SES',SUMIF:'SOMASE',SUMIFS:'SOMASES',AVERAGEIF:'MEDIASE',IF:'SE',AND:'E',OR:'OU',NOT:'NAO',VLOOKUP:'PROCV',XLOOKUP:'PROCX',INDEX:'INDICE',MATCH:'CORRESP',ROUND:'ARRED',CONCATENATE:'CONCATENAR',LEFT:'ESQUERDA',RIGHT:'DIREITA',MID:'EXT.TEXTO',UPPER:'MAIUSCULA',LOWER:'MINUSCULA',LEN:'NUM.CARACT',TRIM:'ARRUMAR',IFERROR:'SEERRO',SQRT:'RAIZ',PRODUCT:'MULT',PROPER:'PRI.MAIUSCULA'};
@@ -607,9 +607,9 @@ const SECTIONS=[
   {t:'mc',q:'Uma coluna mostra ##### no lugar das datas. O que fazer?',o:['Apagar a coluna','Aumentar a largura da coluna','Mudar a fonte','Converter em texto'],a:1,x:'##### significa que o valor não cabe na largura atual.'},
   {t:'mc',q:'Qual o jeito mais rápido de ajustar a largura da coluna ao maior conteúdo?',o:['Clicar duas vezes na divisa entre os cabeçalhos','Apertar F4','Mesclar as células','Usar Ctrl + Home'],a:0,x:'O clique duplo faz o AutoAjuste da coluna.'},
   {t:'match',q:'Ligue cada formato ao resultado',p:[['Moeda','R$ 1.234,50'],['Data abreviada','03/12/2026'],['Porcentagem','15%'],['Número','1.234,50']]},
-  {t:'pick',q:'Você quer travar a linha 1 (cabeçalho) e a coluna A ao rolar. Clique na célula que deve estar selecionada antes de Exibir › Congelar Painéis.',d:messy,a:['B2'],x:'O Excel congela tudo acima e à esquerda da célula selecionada: B2 fixa a linha 1 e a coluna A.'},
+  {t:'pick',q:'Você quer travar a linha 1 (cabeçalho) e a coluna A ao rolar. Clique na célula que deve estar selecionada antes de Exibir › Congelar Painéis.',d:messy,a:['B2'],x:'A planilha congela tudo acima e à esquerda da célula selecionada: B2 fixa a linha 1 e a coluna A.'},
   {t:'mc',q:'Só o cabeçalho precisa ficar fixo. Qual opção usar?',o:['Congelar Linha Superior','Congelar Primeira Coluna','Dividir','Ocultar'],a:0,x:'Exibir › Congelar Painéis › Congelar Linha Superior.'},
-  {t:'mc',q:'Uma data aparece como 46359. O que aconteceu?',o:['O arquivo corrompeu','A célula está no formato Número, e datas são guardadas como números de série','Alguém digitou errado','O Excel não aceita datas'],a:1,x:'Aplique o formato Data para ver 03/12/2026.'},
+  {t:'mc',q:'Uma data aparece como 46359. O que aconteceu?',o:['O arquivo corrompeu','A célula está no formato Número, e datas são guardadas como números de série','Alguém digitou errado','A planilha não aceita datas'],a:1,x:'Aplique o formato Data para ver 03/12/2026.'},
   {t:'mc',q:'Para a tabela inteira caber na largura de uma folha impressa, você usa…',o:['Layout da Página › Dimensionar para Ajustar: largura de 1 página','Fonte tamanho 6','Ocultar colunas','Salvar como PDF'],a:0,x:'Ajustar a largura a 1 página reduz a escala só o necessário.'}
  ]},
  {boss:true,title:'Arrumar a tabela de 500 linhas',intro:'Chegou o arquivo vendas_brutas.xlsx: 500 linhas, colunas espremidas, valores sem formato e nada cabe na impressão. Deixe-o limpo, legível e pronto para imprimir.',pool:[
@@ -627,7 +627,7 @@ const SECTIONS=[
  units:[
  {title:'Operadores',guide:[['Operadores','Soma +, subtração -, multiplicação *, divisão / e potência ^.','=B2*C2'],['Ordem de cálculo','Primeiro potência, depois * e /, por fim + e -. Parênteses mudam a ordem.','=(A1+B1)/2'],['Use referências','Aponte para as células: se o dado mudar, o resultado acompanha.','=B1-B2']],pool:[
   {t:'f',q:'Em C2, calcule o total: preço vezes quantidade.',d:G([['Preço','Qtd','Total'],[12,3,null]]),c:'C2',e:36,x:'=A2*B2 multiplica as duas células.'},
-  {t:'mc',q:'Qual operador faz multiplicação no Excel?',o:['x','*','·','#'],a:1,x:'O asterisco * é o sinal de multiplicação.'},
+  {t:'mc',q:'Qual operador faz multiplicação numa fórmula?',o:['x','*','·','#'],a:1,x:'O asterisco * é o sinal de multiplicação.'},
   {t:'f',q:'Em B3, calcule o lucro (receita menos custo).',d:G([['Receita',5000],['Custo',3200],['Lucro',null]]),c:'B3',e:1800,x:'=B1-B2 resulta em 1.800.'},
   {t:'mc',q:'Qual o resultado de =2+3*4?',o:['20','14','24','9'],a:1,x:'A multiplicação vem antes: 3*4 = 12, e 2 + 12 = 14.'},
   {t:'tiles',q:'Monte a média de A1 e B1: some os dois e divida por 2',k:['=','(','A1','+','B1',')','/','2'],z:['*','-'],x:'Os parênteses garantem que a soma acontece antes da divisão.'},
@@ -842,7 +842,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')closeModal()});
 /* ============ NAVEGAÇÃO ============ */
 const VIEWS=[['aprender','Aprender','home'],['praticar','Praticar','dumb'],['carreira','Carreira','map'],['desafio','Desafio diário','target'],['ligas','Ligas','shield'],['missoes','Missões','chest'],['loja','Loja','bag'],['perfil','Perfil','user'],['mais','Mais','dots']];
 function renderNav(){const v=view();const b=x=>`<button class="nav ${v==x[0]?'on':''}" data-go="${x[0]}">${I[x[2]]}<span>${x[1]}</span></button>`;
- $('#side').innerHTML=`<div class="logo">${I.xl.replace('<svg','<svg width="36" height="36"')}<span>Excel-lência</span></div>`+VIEWS.map(b).join('');
+ $('#side').innerHTML=`<div class="logo">${I.xl.replace('<svg','<svg width="36" height="36"')}<span>Celulando</span></div>`+VIEWS.map(b).join('');
  $('#bottom').innerHTML=VIEWS.filter(x=>['aprender','praticar','carreira','ligas','missoes','perfil'].includes(x[0])).map(b).join('')}
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]==h)?h:'aprender'};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go;closeModal()}});
@@ -970,6 +970,25 @@ function buildMap(box){const T=THREE;if(CM)CM.stop();let R;
  function stop(){cancelAnimationFrame(raf);ro.disconnect();R.dispose();CM=null}
  raf=requestAnimationFrame(frame);CM={stop,select}}
 
+
+/* ============ TEXTOS LEGAIS ============ */
+const LEGAL={priv:{t:'Política de privacidade',b:[
+['Resumo','O Celulando não pede cadastro e não coleta dados pessoais. Não tem anúncios, rastreadores nem ferramentas de análise.'],
+['O que fica no seu aparelho','O nome que você digitar no Perfil, seu XP, ofensiva, gemas, metas e progresso ficam guardados só no armazenamento local do navegador ou do app, no seu aparelho. Nada disso é enviado para nós nem para terceiros.'],
+['Conexões com terceiros','Para mostrar as fontes e o mapa de carreira em 3D, o app baixa arquivos do Google Fonts (Google) e do cdnjs (Cloudflare). Como em qualquer acesso à internet, esses serviços recebem dados técnicos, como o endereço IP e o tipo de navegador, conforme as políticas de privacidade deles.'],
+['Rivais das ligas','Os participantes das ligas são simulados. Você não compete com outras pessoas e ninguém vê seus dados.'],
+['Apagar seus dados','Em Mais › Progresso › Apagar progresso você remove tudo o que o app guardou. Desinstalar o app ou limpar os dados do navegador tem o mesmo efeito.'],
+['Crianças','O app não é voltado para crianças menores de 13 anos e não coleta dados de nenhum usuário.'],
+['Mudanças e contato','Se esta política mudar, a nova versão aparecerá aqui com a data de atualização. Dúvidas: abra uma issue no repositório do projeto no GitHub.'],
+['Atualizada em','4 de dezembro de 2026.']]},
+terms:{t:'Termos de uso',b:[
+['Uso','O Celulando é gratuito e serve para estudo pessoal de planilhas eletrônicas. Use por sua conta e risco.'],
+['Conteúdo','As lições ensinam conceitos e funções de planilhas. O comportamento pode variar entre programas e versões; confira sempre no programa que você usa.'],
+['Gemas e itens','Gemas, corações e itens da loja não têm valor em dinheiro, não podem ser comprados nem trocados por dinheiro e podem ser zerados ao apagar o progresso.'],
+['Carreira','Os cargos mostrados no mapa de carreira são exemplos. Não são promessa de emprego, de vaga nem de salário.'],
+['Marcas','Microsoft Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation. O Celulando não tem vínculo com a Microsoft.'],
+['Atualizados em','4 de dezembro de 2026.']]}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-legal]');if(!b)return;const d=LEGAL[b.dataset.legal];modal(`<h2>${d.t}</h2>${d.b.map(x=>`<div class="gsec"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join('')}<div class="acts"><button class="btn full" id="mclose">Fechar</button></div>`);$('#mclose').onclick=closeModal;$('#mbox').scrollTop=0});
 /* ============ TELAS ============ */
 const OFF=[0,48,74,48,0];
 let openPop=null;
@@ -1029,7 +1048,7 @@ function nodeClick(idx,el){if(openPop){openPop.remove();openPop=null}const n=NOD
 function dailyEx(){const all=SKILL_UNITS.flatMap(u=>u.pool).filter(x=>x.t=='f');return all[dayN(today())%all.length]}
 function dailyView(){const ex=dailyEx();return `<div class="mstats">${statsHTML()}</div><h1 class="pt">Desafio diário</h1><p class="sub">Uma fórmula nova por dia, escrita numa planilha de verdade. Vale 30 gemas e 20 XP.</p>
  <div class="hero" style="background:${ST.day.daily?'#58a700':'var(--g)'}"><div>${mascot(ST.day.daily?'cheer':'happy')}</div><div><b style="font-size:22px">${ST.day.daily?'Desafio de hoje concluído!':'Desafio de hoje'}</b><p>${esc(ex.q)}</p><button class="btn" id="ddo" ${ST.day.daily?'disabled':''}>${ST.day.daily?'Volte amanhã':'Resolver agora'}</button></div></div>
- <div class="card"><h3>Como funciona</h3><p>Você digita a fórmula na barra fx, a célula mostra o resultado na hora e o Excel-lência confere com o resultado esperado. Use o separador ; como no Excel em português (vírgula também funciona).</p></div>`}
+ <div class="card"><h3>Como funciona</h3><p>Você digita a fórmula na barra fx, a célula mostra o resultado na hora e o Celulando confere com o resultado esperado. Use o separador ; como nas planilhas em português (vírgula também funciona).</p></div>`}
 function startDaily(){const ex=dailyEx();const all=SKILL_UNITS.flatMap(u=>u.pool).filter(x=>x.t=='f'&&x!==ex);startLesson({kind:'daily',ex:[ex,...shuffle(all,dayN(today())).slice(0,2)],title:'Desafio diário'})}
 document.addEventListener('click',e=>{if(e.target.closest('#ddo,#rdaily'))startDaily()});
 function quests(){const d=ST.day;return[
@@ -1064,7 +1083,7 @@ function moreView(){return `<div class="mstats">${statsHTML()}</div><h1 class="p
  <div class="list">${SECTIONS.map((s,si)=>`<div class="card" style="border-left:8px solid ${s.color}"><small style="color:var(--muted);font-weight:800">NÍVEL ${si+1} · ${esc(s.theme)}</small><h3>${esc(s.name)}</h3><p><b>Habilidades:</b> ${esc(s.skills.join(', '))}</p><p style="margin-top:6px"><b>Desafio de fase:</b> ${esc(s.challenge)}</p></div>`).join('')}</div>
  <h3 style="font-size:20px;margin:26px 0 8px">Como jogar</h3><div class="card"><p>Cada lição tem 5 exercícios: múltipla escolha, atalhos de teclado de verdade, cliques na planilha, fórmulas digitadas numa miniplanilha que calcula, montar fórmulas com blocos, formatação condicional e tabelas dinâmicas. Errou? Perde um coração e a questão volta no fim. O Desafio de fase fecha cada nível e faz o Celi evoluir.</p></div>
  <h3 style="font-size:20px;margin:26px 0 8px">Preferências</h3><div class="card row between"><div><b>Sons</b><p>Efeitos ao acertar e errar.</p></div><button class="btn ${ST.sound===false?'ghost':''}" id="sndtg">${ST.sound===false?'Desligados':'Ligados'}</button></div>
- <h3 style="font-size:20px;margin:26px 0 8px">Aviso legal e privacidade</h3><div class="card"><p>O Excel-lência é um projeto independente. Não é afiliado, patrocinado nem endossado pela Microsoft. Microsoft, Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo do curso.</p><p style="margin-top:8px">Esta versão não coleta dados pessoais: nome, XP e progresso ficam guardados apenas neste aparelho. As ligas usam rivais simulados.</p></div>
+ <h3 style="font-size:20px;margin:26px 0 8px">Aviso legal e privacidade</h3><div class="card"><p>O Celulando é um projeto independente, sem vínculo com a Microsoft, o Google ou outros fabricantes de planilhas. Microsoft Excel, Power Query, Power Pivot e VBA são marcas da Microsoft Corporation, citadas só para indicar o conteúdo ensinado.</p><div class="row" style="gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" data-legal="priv">Política de privacidade</button><button class="btn ghost" data-legal="terms">Termos de uso</button></div></div>
  <h3 style="font-size:20px;margin:26px 0 8px">Progresso</h3><div class="card"><p>Seu progresso fica salvo só neste navegador.</p><button class="btn red" style="margin-top:14px" id="reset">Apagar progresso</button></div>`}
 document.addEventListener('click',e=>{if(e.target.id=='reset'){modal(`<h2>Apagar todo o progresso?</h2><p class="sub">XP, ofensiva, gemas e lições concluídas voltam ao início. Não dá para desfazer.</p><div class="acts"><button class="btn red full" id="mreset">Apagar</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);$('#mclose').onclick=closeModal;$('#mreset').onclick=()=>{ST=Object.assign({},DEF,{done:{},day:{d:null,xp:0,lessons:0,perfect:0,claimed:{},daily:false},joined:today(),heartsAt:Date.now()});rollover();save();closeModal();location.hash='aprender';render();toast('Progresso apagado')}}});
 
