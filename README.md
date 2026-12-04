@@ -21,10 +21,11 @@ Abra o `index.html` no navegador e jogue. Não precisa instalar nada nem montar 
 - **Miniplanilha que calcula de verdade.** Suporta as funções em português, separador `;`, referências com `$`, outras abas (`Estoque!A2`) e funções que preenchem várias células (FILTRO, ÚNICO, CLASSIFICAR).
 - **Vários tipos de exercício:** múltipla escolha, atalhos de teclado reais, cliques na planilha, montar fórmulas com blocos, formatação condicional e tabela dinâmica.
 - **Elementos de jogo:** corações, ofensiva, gemas, meta diária, combos, missões, loja e ligas de treino com rivais simulados.
+- **Conta opcional:** entrar com e-mail e senha, link pelo e-mail ou Google salva o progresso na nuvem (Supabase) e sincroniza entre aparelhos. Veja como ativar em [SUPABASE.md](SUPABASE.md).
 - **Praticar:** revisão inteligente com os exercícios que você errou, corrida relâmpago de 60 segundos e prática livre.
 - **Mapa de carreira em 3D:** sete ilhas, uma por nível, com exemplos de cargos para cada uma.
 
-O progresso fica salvo no navegador (`localStorage`). Nenhum dado é enviado para servidores.
+Sem conta, o progresso fica salvo só no navegador (`localStorage`). Com conta, ele também é guardado no Supabase.
 
 ## Arquivos
 
@@ -32,6 +33,7 @@ O progresso fica salvo no navegador (`localStorage`). Nenhum dado é enviado par
 - `celi.webp`: o mascote Celi
 - `manifest.webmanifest`, `sw.js` e `icons/`: fazem do jogo um app instalável que funciona sem internet
 - `vendor/`: fontes e Three.js incluídos no projeto, sem depender de servidores externos
+- `config.js`, `vendor/supabase.js` e `supabase/setup.sql`: contas e progresso na nuvem
 - `package.json`, `capacitor.config.json` e `scripts/`: geram os apps de Android e iPhone com o Capacitor
 - `privacidade.html` e `termos.html`: política de privacidade e termos de uso, com endereço público para preencher nas lojas de apps
 - `.nojekyll`: faz o GitHub Pages publicar os arquivos como estão

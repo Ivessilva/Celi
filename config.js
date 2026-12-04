@@ -1,0 +1,9 @@
+/* Configuração das contas do Celi (Supabase).
+   Cole aqui os dois valores de Project Settings › API do seu projeto no Supabase.
+   A chave "anon" (publishable) é pública por natureza: a segurança vem das regras
+   RLS criadas pelo arquivo supabase/setup.sql. Nunca coloque aqui a chave service_role.
+   Enquanto os campos estiverem vazios, o Celi funciona normalmente, só sem contas. */
+window.CELI_CONFIG = {
+  supabaseUrl: '',
+  supabaseAnonKey: ''
+};
