@@ -43,9 +43,12 @@ Em **Authentication › Providers** (em algumas versões do painel: **Sign In / 
 ```js
 window.CELI_CONFIG = {
   supabaseUrl: 'https://SEU-PROJETO.supabase.co',
-  supabaseAnonKey: 'SUA-CHAVE-ANON'
+  supabaseAnonKey: 'SUA-CHAVE-ANON',
+  providers: ['google']
 };
 ```
+
+Em `providers`, deixe só as formas de entrar que você ativou no passo 4: `['google']`, `['google', 'apple']` ou `[]`.
 
 A chave anon pode ficar pública: a proteção vem das regras criadas no passo 2. **Nunca** coloque a chave `service_role` no `config.js`.
 
@@ -53,9 +56,9 @@ Depois de salvar, aumente o número de `VERSAO` em `sw.js` para os aparelhos bai
 
 ## E-mails
 
-O Supabase envia os e-mails de confirmação, de acesso e de nova senha. O serviço de e-mail gratuito é limitado a poucos envios por hora e serve para testes. Antes de lançar, configure um serviço próprio em **Authentication › Emails › SMTP Settings** (Resend, Brevo e Amazon SES têm planos gratuitos) e traduza os modelos de e-mail para o português em **Email Templates**.
+O Supabase envia os e-mails de confirmação, de acesso e de nova senha. O serviço de e-mail gratuito é limitado a poucos envios por hora e serve para testes. Antes de lançar, configure um serviço próprio em **Authentication › Emails › SMTP Settings** (Resend, Brevo e Amazon SES têm planos gratuitos) e troque os modelos de e-mail pelos que estão em português na pasta [`supabase/emails`](supabase/emails/LEIA-ME.md) (assunto e texto de cada um).
 
 ## Nos apps das lojas
 
-- **Login com Google no iPhone:** o item 4.8 das regras da App Store pede que um app com login de terceiros, como o Google, ofereça também uma opção equivalente que preserve a privacidade, como o login com a Apple. Antes de enviar para a App Store, ative o provedor **Apple** no Supabase. O botão no app é fácil de acrescentar.
+- **Login com Google no iPhone:** o item 4.8 das regras da App Store pede que um app com login de terceiros, como o Google, ofereça também uma opção equivalente que preserve a privacidade, como o login com a Apple. Antes de enviar para a App Store, ative o provedor **Apple** no Supabase (é preciso a conta Apple Developer) e acrescente `'apple'` em `providers` no `config.js`: o botão "Continuar com Apple" aparece sozinho.
 - **Links que voltam para o app:** os links de e-mail e o login com Google voltam para o site. Para voltarem direto para o app instalado, configure os App Links (Android) e os Universal Links (iOS) no Capacitor. O arquivo `.well-known/assetlinks.json` do repositório `Ivessilva.github.io` já está preparado para isso.

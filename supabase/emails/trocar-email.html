@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<body style="margin:0;padding:0;background:#f2f7f4;font-family:Arial,Helvetica,sans-serif;color:#2b2b2b">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f7f4;padding:32px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;border:2px solid #e2e8e4">
+<tr><td style="padding:32px 32px 8px;text-align:center">
+<img src="https://ivessilva.github.io/Celi/icons/icon-192.png" width="64" height="64" alt="Celi" style="border-radius:16px;display:inline-block">
+<h1 style="margin:16px 0 8px;font-size:24px;line-height:1.25;color:#107c41">Confirme o novo e-mail</h1>
+<p style="margin:0;font-size:16px;line-height:1.5">Toque no botão para confirmar a troca do e-mail da sua conta no Celi para {{ .NewEmail }}.</p>
+</td></tr>
+<tr><td style="padding:24px 32px;text-align:center">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#21a366;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 28px;border-radius:14px">Confirmar novo e-mail</a>
+</td></tr>
+<tr><td style="padding:0 32px 28px;font-size:14px;line-height:1.5;color:#666666;text-align:center">
+<p style="margin:0 0 12px">Se você não pediu essa troca, ignore este e-mail.</p>
+<p style="margin:0">Se o botão não funcionar, copie e cole este endereço no navegador:<br><span style="word-break:break-all;color:#107c41">{{ .ConfirmationURL }}</span></p>
+</td></tr>
+</table>
+<p style="font-size:12px;color:#8a948f;margin:16px 0 0">Celi · planilhas do básico ao avançado</p>
+</td></tr>
+</table>
+</body>
+</html>
