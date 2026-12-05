@@ -1,6 +1,6 @@
 /* Celi: funciona sem internet. A página principal busca a versão nova quando há rede;
    os demais arquivos vêm do cache primeiro. Mude VERSAO a cada atualização dos arquivos. */
-const VERSAO = 'celi-v4';
+const VERSAO = 'celi-v5';
 const ARQUIVOS = [
   './', 'index.html', 'celi.webp', 'manifest.webmanifest', 'privacidade.html', 'termos.html',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png',

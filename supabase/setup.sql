@@ -8,7 +8,9 @@ create table if not exists public.progress (
   updated_at timestamptz not null default now()
 );
 
--- 2. Segurança: cada pessoa só lê e grava o próprio progresso
+-- 2. Segurança: só quem entrou na conta acessa a tabela, e cada pessoa só lê e grava o próprio progresso
+revoke all on public.progress from anon;
+grant select, insert, update on public.progress to authenticated;
 alter table public.progress enable row level security;
 
 drop policy if exists "ler o próprio progresso" on public.progress;
