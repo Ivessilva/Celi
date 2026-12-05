@@ -426,6 +426,13 @@ h1.pt{font-weight:600}.q h2,.end h2{font-weight:600}
 .astatus.bad{background:light-dark(#ffdfe0,#3a1d21);color:var(--redd)}.astatus.ok{background:var(--gl);color:var(--gd)}
 .anote{margin:0;background:light-dark(#fff6d6,#2e2a14);border:2px solid #ffc800;border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px}
 .asent{display:grid;justify-items:center;text-align:center;gap:6px}.asent svg{width:56px;height:56px}.asent p{margin:0;font-weight:700}
+.adm h1{margin-bottom:4px}.adm .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.adm .kpi{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}.adm .kpi span{display:block;color:var(--muted);font-weight:700;font-size:14px}.adm .kpi b{font-size:30px;font-family:Fredoka,Nunito,sans-serif;line-height:1.15}.adm .kpi small{color:var(--muted);font-weight:700}
+.adm .chart{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-items:end;height:170px;padding:8px 2px 0}.adm .bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}.adm .bar i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--g);min-height:2px;position:relative}.adm .bar i em{position:absolute;left:0;right:0;bottom:0;background:var(--blue);border-radius:inherit}.adm .bar b{font-size:12px}.adm .bar span{font-size:11px;color:var(--muted);font-weight:700}
+.adm .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);margin-top:10px}.adm .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.adm .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.adm .tools input{flex:1;min-width:200px}
+.adm .tw{overflow-x:auto;border:2px solid var(--line);border-radius:16px;background:var(--card)}.adm table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}.adm th,.adm td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.adm th{font-weight:800;color:var(--muted);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}.adm th[aria-sort]{color:var(--ink)}.adm td.n,.adm th.n{text-align:right;font-variant-numeric:tabular-nums}.adm tr:last-child td{border-bottom:0}.adm td small{display:block;color:var(--muted);font-weight:600}
+.adm .empty{padding:22px;text-align:center;color:var(--muted);font-weight:700}
 .acct{display:grid;gap:14px}.acct p{margin:4px 0 0;color:var(--muted);font-weight:600}.acct.mini .btn{padding:10px 14px;min-height:44px;font-size:14px}
 .dangerl{color:var(--redd)!important}
 @media(max-width:760px){.ain{grid-template-columns:minmax(0,1fr);min-height:0;gap:18px}.amascot{width:120px}.ahero b{font-size:40px}.ahero p{font-size:16px}}
@@ -913,7 +920,7 @@ const VIEWS=[['aprender','Aprender','home'],['praticar','Praticar','dumb'],['car
 function renderNav(){const v=view();const b=x=>`<button class="nav ${v==x[0]?'on':''}" data-go="${x[0]}">${I[x[2]]}<span>${x[1]}</span></button>`;
  $('#side').innerHTML=`<div class="logo">${I.xl.replace('<svg','<svg width="36" height="36"')}<span>Celi</span></div>`+VIEWS.map(b).join('');
  $('#bottom').innerHTML=VIEWS.filter(x=>['aprender','praticar','carreira','ligas','missoes','perfil'].includes(x[0])).map(b).join('')}
-const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]==h)?h:'aprender'};
+const view=()=>{const h=location.hash.slice(1);return h=='admin'||VIEWS.some(v=>v[0]==h)?h:'aprender'};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.dataset.go;closeModal()}});
 addEventListener('hashchange',render);
 const statsHTML=()=>{const streakOn=ST.lastDay===today();return `<div class="stats"><button class="stat" data-go="perfil" title="XP total">${I.xl}<span>${ST.xp}</span></button>
@@ -1042,15 +1049,17 @@ function buildMap(box){const T=THREE;if(CM)CM.stop();let R;
 
 /* ============ TEXTOS LEGAIS ============ */
 const LEGAL={priv:{t:'Política de privacidade',b:[
-['Resumo','Você pode usar o Celi sem conta. Sem conta, nada sai do seu aparelho. Se criar uma conta, guardamos só o necessário para ela funcionar. Não há anúncios, rastreadores nem ferramentas de análise.'],
+['Resumo','Você pode usar o Celi sem conta. Sem conta, seu progresso não sai do seu aparelho; só contamos as visitas de forma anônima. Se criar uma conta, guardamos só o necessário para ela funcionar. Não há anúncios nem rastreadores de terceiros.'],
 ['Sem conta','O nome que você digitar no Perfil, seu XP, ofensiva, gemas, metas e progresso ficam guardados só no armazenamento local do navegador ou do app, no seu aparelho.'],
 ['Se você criar uma conta','Guardamos seu e-mail, o nome que você informar (ou o nome da sua conta Google, se entrar com ela) e o seu progresso no jogo, para você continuar de onde parou em outro aparelho. Esses dados ficam no Supabase, nosso provedor de contas e banco de dados, protegidos para que só você acesse os seus. Eles não são vendidos nem usados para anúncios.'],
-['Conexões com terceiros','Fontes, imagens e o mapa 3D vêm dentro do próprio app. Só há conexão com o Supabase quando você usa uma conta, e com o Google quando escolhe entrar com ele. A versão web fica hospedada no GitHub Pages, que registra dados técnicos de acesso, como o endereço IP, conforme a política de privacidade do GitHub.'],
+['Conexões com terceiros','Fontes, imagens e o mapa 3D vêm dentro do próprio app. O app se conecta ao Supabase para contar a visita do dia e, quando você usa uma conta, para guardar seu progresso. Com o Google, só quando você escolhe entrar com ele. A versão web fica hospedada no GitHub Pages, que registra dados técnicos de acesso, como o endereço IP, conforme a política de privacidade do GitHub.'],
+['Contagem de visitas','Para saber quantas pessoas usam o Celi, o app cria no seu aparelho um código aleatório, sem relação com você, e registra uma vez por dia que esse código abriu o app, e se havia uma conta aberta. Não guardamos IP, localização, aparelho nem páginas visitadas. Esses registros são apagados depois de 400 dias. Limpar os dados do navegador ou do app gera um código novo.'],
+['Quem vê os dados das contas','O responsável pelo Celi tem uma área de administração que mostra, para cada conta, o e-mail, o nome, a forma de entrada, as datas de cadastro e de acesso e o resumo do progresso (XP, lições e ofensiva). Esses dados servem só para manter e melhorar o app, e não são compartilhados.'],
 ['Rivais das ligas','Os participantes das ligas são simulados. Você não compete com outras pessoas e ninguém vê seus dados.'],
 ['Apagar seus dados','Em Perfil › Conta › Excluir conta você apaga, de forma definitiva, a conta e todo o progresso guardado na nuvem. Em Mais › Progresso › Apagar progresso você remove o que ficou no aparelho. Desinstalar o app ou limpar os dados do navegador também apaga a parte local.'],
 ['Crianças','O app não é voltado para crianças menores de 13 anos. Contas devem ser criadas por maiores de 13 anos.'],
 ['Mudanças e contato','Se esta política mudar, a nova versão aparecerá aqui com a data de atualização. Dúvidas: abra uma issue no repositório do projeto no GitHub.'],
-['Atualizada em','4 de dezembro de 2026.']]},
+['Atualizada em','5 de dezembro de 2026.']]},
 terms:{t:'Termos de uso',b:[
 ['Uso','O Celi é gratuito e serve para estudo pessoal de planilhas eletrônicas. Use por sua conta e risco.'],
 ['Conteúdo','As lições ensinam conceitos e funções de planilhas. O comportamento pode variar entre programas e versões; confira sempre no programa que você usa.'],
@@ -1089,13 +1098,13 @@ async function afterLogin(first){try{SYNC.state='sync';const remote=await pullPr
  ST=mergeProgress(ST,remote);if((!ST.name||ST.name==='Você')&&(meta.full_name||meta.name))ST.name=String(meta.full_name||meta.name).slice(0,24);
  ST.authSeen=true;try{localStorage.setItem('planix-v2',JSON.stringify(ST))}catch(e){}rollover();await pushProgress();
  if(first)toast(remote?'Progresso sincronizado. Bem-vindo de volta!':'Conta criada! Seu progresso agora fica salvo na nuvem.')}catch(e){SYNC.state='erro';toast('Você entrou, mas o progresso não sincronizou agora. Tentaremos de novo.')}
- closeAuth(true);if($('#lesson').hidden)render()}
+ closeAuth(true);logVisit(true);await checkAdmin();if($('#lesson').hidden)render()}
 function cleanAuthUrl(){if(/[?&](code|error|error_description)=/.test(location.search))try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
 function initAuth(){if(!SB_ON)return;try{sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){sb=null;return}
  sb.auth.onAuthStateChange((ev,session)=>{const u=session&&session.user||null,was=USER&&USER.id;USER=u;
   if(ev==='PASSWORD_RECOVERY'){openAuth('newpass');return}
   if(u&&u.id!==was)setTimeout(()=>afterLogin(ev==='SIGNED_IN'),0);
-  if(!u&&was&&$('#lesson').hidden)render();cleanAuthUrl()});
+  if(!u){IS_ADMIN=false;ADM.data=null}if(!u&&was&&$('#lesson').hidden)render();cleanAuthUrl()});
  const q=new URLSearchParams(location.search);if(q.get('error_description')){setTimeout(()=>{openAuth('login');authStatus(authMsg(q.get('error_description')),'bad')},300);cleanAuthUrl()}}
 /* tela */
 function authHTML(){const m=AUTH_MODE,off=!SB_ON;const dis=off?'disabled':'';
@@ -1147,14 +1156,51 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='aform')return;e.p
   if(m=='newpass'){r=await sb.auth.updateUser({password:pass});if(r.error)throw r.error;toast('Senha alterada. Você já está dentro!');closeAuth()}
  }catch(err){setBusy(false);authStatus(authMsg(err),'bad')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#auth').hidden&&AUTH_MODE!=='newpass'){e.stopPropagation();closeAuth()}},true);
+
+/* ============ VISITAS (anônimas) E ADMINISTRAÇÃO ============ */
+let IS_ADMIN=false;const ADM={data:null,players:null,busy:false,err:'',q:'',sort:'ativo',dir:-1};
+function devId(){try{let d=localStorage.getItem('celi-dev');if(!d||!/^[0-9a-f-]{36}$/.test(d)){d=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)}));localStorage.setItem('celi-dev',d)}return d}catch(e){return null}}
+async function logVisit(logged){if(!sb)return;const d=devId();if(!d)return;const k=today()+(logged?'|1':'|0');let last='';try{last=localStorage.getItem('celi-vis')||''}catch(e){}
+ if(last===today()+'|1'||last===k)return;try{const {error}=await sb.rpc('log_visit',{p_device:d,p_logged:!!logged});if(!error)localStorage.setItem('celi-vis',k)}catch(e){}}
+async function checkAdmin(){IS_ADMIN=false;if(!sb||!USER)return false;try{const {data,error}=await sb.rpc('is_admin');IS_ADMIN=!error&&data===true}catch(e){}return IS_ADMIN}
+async function loadAdmin(){if(ADM.busy)return;ADM.busy=true;ADM.err='';try{const [o,p]=await Promise.all([sb.rpc('admin_overview'),sb.rpc('admin_players')]);if(o.error)throw o.error;if(p.error)throw p.error;ADM.data=o.data;ADM.players=p.data||[]}catch(e){ADM.err=/acesso negado|42501/i.test(String(e&&(e.message||e.code)))?'Esta conta não é administradora.':/function|schema cache|does not exist/i.test(String(e&&e.message))?'A área de administração ainda não foi instalada no banco. Rode o arquivo supabase/admin.sql no Supabase.':'Não foi possível carregar os dados agora.'}ADM.busy=false;if(view()=='admin'&&$('#lesson').hidden)render()}
+const fmtD=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—';
+const ago=t=>{if(!t)return '—';const m=Math.round((Date.now()-new Date(t))/60000);if(m<1)return 'agora';if(m<60)return 'há '+m+' min';const h=Math.round(m/60);if(h<24)return 'há '+h+' h';const d=Math.round(h/24);return d<30?'há '+d+(d>1?' dias':' dia'):fmtD(t)};
+const lastAct=p=>{const a=p.ultimo_login?+new Date(p.ultimo_login):0,b=p.ultimo_jogo?+new Date(p.ultimo_jogo):0;return Math.max(a,b)||null};
+const ADM_COLS=[['jogador','Jogador',p=>(p.nome||p.email||'').toLowerCase()],['entrada','Entrada',p=>p.entrada],['criada','Cadastro',p=>+new Date(p.criada)||0],['ativo','Último acesso',p=>lastAct(p)||0],['xp','XP',p=>p.xp,1],['licoes','Lições',p=>p.licoes,1],['concluidas','Etapas',p=>p.concluidas,1],['ofensiva','Ofensiva',p=>p.ofensiva,1]];
+function admRows(){const q=ADM.q.trim().toLowerCase();let r=(ADM.players||[]).filter(p=>!q||(p.email||'').toLowerCase().includes(q)||(p.nome||'').toLowerCase().includes(q));const c=ADM_COLS.find(c=>c[0]==ADM.sort)||ADM_COLS[3];return r.slice().sort((a,b)=>{const x=c[2](a),y=c[2](b);return (x>y?1:x<y?-1:0)*ADM.dir})}
+function admTable(){const rows=admRows();const prov={email:'E-mail',google:'Google',apple:'Apple'};
+ return `<div class="tw"><table><thead><tr>${ADM_COLS.map(c=>`<th class="${c[3]?'n':''}" data-asort="${c[0]}" ${ADM.sort==c[0]?`aria-sort="${ADM.dir>0?'ascending':'descending'}"`:''} scope="col">${c[1]}${ADM.sort==c[0]?(ADM.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>
+ ${rows.length?rows.map(p=>`<tr><td><b>${esc(p.nome||'Sem nome')}</b><small>${esc(p.email||'')}</small></td><td>${esc(prov[p.entrada]||p.entrada)}</td><td>${fmtD(p.criada)}</td><td title="${p.ultimo_jogo?'Jogou: '+esc(new Date(p.ultimo_jogo).toLocaleString('pt-BR')):''}">${ago(lastAct(p))}</td><td class="n">${p.xp}</td><td class="n">${p.licoes}</td><td class="n">${p.concluidas}</td><td class="n">${p.ofensiva}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">${ADM.q?'Ninguém encontrado com essa busca.':'Ainda não há contas criadas.'}</td></tr>`}</tbody></table></div>`}
+function adminView(){const head='<h1 class="pt">Administração</h1><p class="sub">Quem usa o Celi e como está jogando. Só você vê esta área.</p>';
+ if(!SB_ON)return `<div class="adm">${head}<div class="card"><p>As contas não estão ativadas neste endereço.</p></div></div>`;
+ if(!USER)return `<div class="adm">${head}<div class="card"><p>Entre com sua conta de administrador para ver os dados.</p><button class="btn" style="margin-top:12px" data-openauth="login">Entrar</button></div></div>`;
+ if(ADM.err)return `<div class="adm">${head}<div class="card"><p>${esc(ADM.err)}</p><button class="btn ghost" style="margin-top:12px" id="admre">Tentar de novo</button></div></div>`;
+ if(!ADM.data){setTimeout(loadAdmin,0);return `<div class="adm">${head}<div class="card"><p>Carregando os dados…</p></div></div>`}
+ const o=ADM.data,se=o.serie||[],mx=Math.max(1,...se.map(x=>x.visitas));
+ const k=(l,v,sm)=>`<div class="kpi"><span>${l}</span><b>${v}</b>${sm?`<small>${sm}</small>`:''}</div>`;
+ return `<div class="adm">${head}
+ <div class="kpis">${k('Visitas hoje',o.visitas_hoje,'aparelhos diferentes')}${k('Visitas em 7 dias',o.visitas_7d,`${o.visitas_30d} em 30 dias`)}${k('Contas criadas',o.contas_total,`+${o.contas_7d} em 7 dias · +${o.contas_hoje} hoje`)}${k('Jogaram hoje (com conta)',o.ativos_hoje,`${o.ativos_7d} em 7 dias`)}</div>
+ <div class="card"><b>Visitas nos últimos 14 dias</b><div class="chart" role="img" aria-label="Visitas por dia nos últimos 14 dias">${se.map(x=>{const dd=String(x.d).slice(8,10)+'/'+String(x.d).slice(5,7);return `<div class="bar" title="${dd}: ${x.visitas} visitas, ${x.com_conta} com conta, ${x.novas_contas} contas novas"><b>${x.visitas||''}</b><i style="height:${Math.round(x.visitas/mx*120)}px"><em style="height:${x.visitas?Math.round(x.com_conta/x.visitas*100):0}%"></em></i><span>${dd}</span></div>`}).join('')}</div>
+ <div class="leg"><span><i style="background:var(--g)"></i>Visitas sem conta</span><span><i style="background:var(--blue)"></i>Com conta aberta</span></div></div>
+ <h3 style="font-size:20px;margin:26px 0 0">Jogadores com conta</h3>
+ <div class="tools"><input class="field" id="admq" type="search" placeholder="Buscar por nome ou e-mail" value="${esc(ADM.q)}" aria-label="Buscar jogador"><button class="btn ghost" id="admcsv">Baixar planilha (CSV)</button><button class="btn ghost" id="admre">Atualizar</button></div>
+ <div id="admtb">${admTable()}</div>
+ <p class="fine" style="margin-top:14px">Visitas são contadas uma vez por aparelho por dia, sem IP nem dados pessoais. Quem joga sem conta aparece só nas visitas. Para mudar configurações, use o painel do Supabase.</p></div>`}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#admre')){ADM.data=null;ADM.err='';render();return}
+ const th=e.target.closest('[data-asort]');if(th){const c=th.dataset.asort;if(ADM.sort==c)ADM.dir*=-1;else{ADM.sort=c;ADM.dir=ADM_COLS.find(x=>x[0]==c)[3]||c=='criada'||c=='ativo'?-1:1}$('#admtb').innerHTML=admTable();return}
+ if(e.target.closest('#admcsv')){const rows=admRows();const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv=['Nome;E-mail;Entrada;Cadastro;Último login;Último jogo;XP;Lições;Etapas;Ofensiva'].concat(rows.map(p=>[p.nome,p.email,p.entrada,p.criada&&new Date(p.criada).toLocaleString('pt-BR'),p.ultimo_login&&new Date(p.ultimo_login).toLocaleString('pt-BR'),p.ultimo_jogo&&new Date(p.ultimo_jogo).toLocaleString('pt-BR'),p.xp,p.licoes,p.concluidas,p.ofensiva].map(q).join(';'))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='celi-jogadores-'+today()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return}});
+document.addEventListener('input',e=>{if(e.target.id=='admq'){ADM.q=e.target.value;$('#admtb').innerHTML=admTable()}});
 /* conta no perfil */
 function accountCard(){if(!SB_ON)return `<div class="card acct"><div><b>Conta</b><p>As contas ainda não foram ativadas neste endereço. Seu progresso fica salvo neste aparelho.</p></div><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" data-openauth="login">Ver a tela de entrada</button></div></div>`;
  if(!USER)return `<div class="card acct"><div><b>Salve seu progresso na nuvem</b><p>Crie uma conta grátis para continuar de onde parou no celular e no computador.</p></div><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" data-openauth="signup">Criar conta</button><button class="btn ghost" data-openauth="login">Entrar</button></div></div>`;
  const pr=USER.app_metadata&&USER.app_metadata.provider,prov=pr=='google'?'Google':pr=='apple'?'Apple':'e-mail';const st=SYNC.state=='sync'?'Sincronizando…':SYNC.state=='erro'?'Não sincronizou da última vez.':SYNC.at?'Sincronizado às '+SYNC.at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Progresso salvo na nuvem.';
- return `<div class="card acct"><div><b>${esc(USER.email||'Conta conectada')}</b><p>Entrou com ${prov} · ${st}</p></div><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" id="async">Sincronizar agora</button><button class="btn ghost" id="aout">Sair</button><button class="btn ghost dangerl" id="adel">Excluir conta</button></div></div>`}
+ return `<div class="card acct"><div><b>${esc(USER.email||'Conta conectada')}</b><p>Entrou com ${prov} · ${st}</p></div><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" id="async">Sincronizar agora</button><button class="btn ghost" id="aout">Sair</button><button class="btn ghost dangerl" id="adel">Excluir conta</button></div>${IS_ADMIN?'<a class="btn" href="#admin">Abrir administração</a>':''}</div>`}
 document.addEventListener('click',async e=>{
  if(e.target.closest('#async')&&USER){toast('Sincronizando…');await afterLogin(false);toast(SYNC.state=='ok'?'Tudo sincronizado.':'Não foi possível sincronizar agora.');return}
- if(e.target.closest('#aout')&&sb){modal(`<h2>Sair da conta?</h2><p class="sub">Seu progresso continua salvo na nuvem e também neste aparelho.</p><div class="acts"><button class="btn full" id="mout">Sair</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);$('#mclose').onclick=closeModal;$('#mout').onclick=async()=>{closeModal();try{await pushProgress()}catch(x){}await sb.auth.signOut();USER=null;SYNC={at:null,state:'idle'};toast('Você saiu da conta.');render()};return}
+ if(e.target.closest('#aout')&&sb){modal(`<h2>Sair da conta?</h2><p class="sub">Seu progresso continua salvo na nuvem e também neste aparelho.</p><div class="acts"><button class="btn full" id="mout">Sair</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);$('#mclose').onclick=closeModal;$('#mout').onclick=async()=>{closeModal();try{await pushProgress()}catch(x){}await sb.auth.signOut();USER=null;IS_ADMIN=false;ADM.data=null;SYNC={at:null,state:'idle'};toast('Você saiu da conta.');render()};return}
  if(e.target.closest('#adel')&&sb&&USER){modal(`<h2>Excluir sua conta?</h2><p class="sub">Isso apaga para sempre a conta ${esc(USER.email||'')} e todo o progresso guardado na nuvem. Não dá para desfazer.</p><label class="af"><span>Para confirmar, digite EXCLUIR</span><input id="delok" type="text" autocomplete="off"></label><label class="acheck"><input type="checkbox" id="delloc"><span>Apagar também o progresso salvo neste aparelho</span></label><div class="acts"><button class="btn red full" id="mdel" disabled>Excluir conta</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);
   $('#mclose').onclick=closeModal;$('#delok').oninput=ev=>{$('#mdel').disabled=ev.target.value.trim().toUpperCase()!=='EXCLUIR'};
   $('#mdel').onclick=async()=>{$('#mdel').disabled=true;$('#mdel').textContent='Excluindo…';const {error}=await sb.rpc('delete_my_account');if(error){$('#mdel').disabled=false;$('#mdel').textContent='Excluir conta';toast(authMsg(error));return}
@@ -1267,7 +1313,7 @@ function moreView(){return `<div class="mstats">${statsHTML()}</div><h1 class="p
 document.addEventListener('click',e=>{if(e.target.id=='reset'){modal(`<h2>Apagar todo o progresso?</h2><p class="sub">XP, ofensiva, gemas e lições concluídas voltam ao início. Não dá para desfazer.</p><div class="acts"><button class="btn red full" id="mreset">Apagar</button><button class="btn ghost full" id="mclose">Cancelar</button></div>`);$('#mclose').onclick=closeModal;$('#mreset').onclick=()=>{ST=Object.assign({},DEF,{done:{},day:{d:null,xp:0,lessons:0,perfect:0,claimed:{},daily:false},joined:today(),heartsAt:Date.now()});rollover();save();closeModal();location.hash='aprender';render();toast('Progresso apagado')}}});
 
 function render(){rollover();renderNav();const v=view();const m=$('#main');
- m.classList.toggle('wide',v=='carreira');m.innerHTML=v=='aprender'?learnView():v=='praticar'?practiceView():v=='carreira'?careerView():v=='desafio'?dailyView():v=='ligas'?leaguesView():v=='missoes'?questsView():v=='loja'?shopView():v=='perfil'?profileView():v=='mais'?moreView():learnView();
+ m.classList.toggle('wide',v=='carreira');m.innerHTML=v=='aprender'?learnView():v=='praticar'?practiceView():v=='carreira'?careerView():v=='desafio'?dailyView():v=='ligas'?leaguesView():v=='missoes'?questsView():v=='loja'?shopView():v=='perfil'?profileView():v=='mais'?moreView():v=='admin'?adminView():learnView();
  $('#rail').innerHTML=rail();if(v=='carreira')bindCareer();if(v=='aprender')bindLearn();else{window.removeEventListener('scroll',window.__ps);if(window.__lastV!==v)scrollTo(0,0)}window.__lastV=v}
 
 /* ============ LIÇÃO ============ */
@@ -1448,7 +1494,7 @@ document.addEventListener('keydown',e=>{if($('#lesson').hidden||!$('#modal').hid
  if(e.key=='Escape')$('#lx').click()});
 
 if(/[?&]debug\b/.test(location.search))window.__planix={SECTIONS,evalAt,runF,cfRun,same,solOf,shiftF,startLesson,NODES,mergeProgress};
-initAuth();
+initAuth();setTimeout(()=>logVisit(!!USER),2500);
 render();
 if(SB_ON&&!ST.authSeen&&!/[?&]code=/.test(location.search))setTimeout(()=>{if(!USER)openAuth(ST.lessons?'login':'signup')},400);
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!CAP())navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
